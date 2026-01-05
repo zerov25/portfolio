@@ -1,0 +1,32 @@
+// simple function to use for callback in the intersection observer
+const callback = (entries, observer) => {
+	entries.forEach((entry) => {
+    console.log(entry.intersectionRatio);
+		// verify the element is intersecting
+		if(entry.isIntersecting && entry.intersectionRatio >= 1) {
+			// remove old active class
+      document.querySelector('.sub-nav li a').removeAttribute('aria-current', 'location');
+			// get id of the intersecting section
+			var id = entry.target.getAttribute('id');
+			// find matching link & add appropriate class
+			var newLink = document.querySelector(`[href="#${id}"]`).setAttribute('aria-current', 'location');
+		}
+	});
+}
+
+// init the observer
+const config = {
+  /* root: document.querySelector('[data-scroll-root]'), */
+  root: null,
+  rootMargin: '-20px',
+  threshold: [1]
+};
+
+const observer = new IntersectionObserver(callback, config);
+
+// target the elements to be observed
+const sections = document.querySelectorAll('article [id], section [id]');
+
+sections.forEach((sections) => {
+	observer.observe(sections);
+});

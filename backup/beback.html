@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beback. - From UX to UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700;1,900&display=swap" rel="stylesheet">  
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- reading scrollbar behaviour and sticky sub-nav -->
+    <script src="/js/scrollbar.js" type="module" defer></script>
+    <!-- fontawesome icons  -->
+    <script src="https://kit.fontawesome.com/9624968b58.js" 
+    crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="main-container">
+        <nav class="main-nav | flex f-center">
+            <ul>
+                <li><a href="/index.html#about">Home</a></li>
+                <li><a href="/index.html#projects">Projects</a>
+                    <ul>
+                        <li><a href="/beback.html" aria-current="page">Beback.</a></li>
+                        <li><a href="">SoonTM</a></li>
+                    </ul>
+                </li>
+                <li class="mobile nav-current"><a href="/beback.html">Beback.</a></li>
+                <li class="mobile"><a href="">SoonTM</a></li>
+                <li><a href="/index.html#multiverse">Multiverse</a>
+                    <ul>
+                        <li><a href="/illustration.html">Illustration</a></li>
+                        <li><a href="/photography.html">Photography</a></li>
+                    </ul>
+                </li>
+                <li class="mobile"><a href="/illustration.html">Illustration</a></li>
+                <li class="mobile"><a href="/photography.html">Photography</a></li>
+                <li><a href="/index.html#reach-me">Reach me!</a></li>
+            </ul>
+        </nav>
+        <div class="content-wrapper">
+            <nav class="sub-nav">
+                <ul class="flex f-center">
+                    <li><a href="#intro">About</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#wireframe">Wireframe</a></li>
+                    <li><a href="#user-testing">User Testing</a></li>
+                    <li><a href="#hi-fidelity-prototype">Hi-Fidelity Prototype</a></li>
+                    <li><a href="#final-insights">Final Insights</a></li>
+                </ul>
+                <div class="grow-scroll"></div>
+            </nav>
+            <article class="intro scroll-offset" id="intro">
+                <img src="/img/beback/intro.png" alt="Image with logo and a laptop with the website open">
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <h4>Project Details</h4>
+                        <ul>
+                            <li class="bullet-li">This is a UX/UI evaluation project, the brand and briefing was giving to me and they are fictional.</li>
+                            <li class="bullet-li">The project duration and deadline was 1 month.</li>
+                            <li class="bullet-li">The data collected during the Research and Testing is based on articles and real users.</li>
+                        </ul>
+                        <h4>Goals</h4>
+                        <ul>
+                            <li class="bullet-li">Create a website that conveys the look &amp; feel of the brand and allows users to purchase second-hand clothes in a simple, easy and fast way.</li>
+                            <li class="bullet-li">The user must be able to identify which size fits their measurements.</li>
+                            <li class="bullet-li">Possibility to apply a voucher code during the checkout.</li>
+                        </ul>
+                    </div>
+                    <div class="right-c">
+                        <h4>About Beback. </h4>
+                        <p>The brand's main objective is to promote the circular economy and thus prolong the life cycle of clothing and contribute to reducing the ecological footprint, first in Portugal and in the future Internationally.</p>
+                        <p>The main selling items will be second-hand clothing and even previous unsold collections from shops or workshops, each item will have a quality control criteria before heading to the online shop.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="research scroll-offset-projects" id="research">
+                <h2 class="text-center margin-40-top">Research</h2>
+                <h4>Market Analysis</h4>
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <p>To help doing a good Analysis, I’ve started doing a Business Model based on the Brand and Briefing. </p>
+                        <p>After that, I’ve focus searching about the secondhand market but the data in the articles were all either based in US or Europe except a single article about Portugal which wasn’t clear with the statistics. </p>
+                    </div>
+                    <div class="right-c">
+                        <p>I’ve decided to write some questions and use the google form to have better insights, to know the user choices and whys and to start gathering data to help me in the Define Phase. </p>
+                    </div>
+                </div>
+                <h4 class="margin-40-top">Competitive Analysis</h4>
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <p>I’ve also decided to search for similar businesses online shops to know how they are doing, why they are successful and what’s unique about them, I end up with 2 direct and 1 indirect competitors. </p>
+                    </div>
+                </div>
+                <div class="flex f-wrap">
+                    <div class="card">
+                        <div class="card-picture">
+                            <img src="/img/beback/maoesquerda.png" alt="">
+                        </div>
+                        <div class="card-text">
+                            <div class="card-title">
+                                <h5>Mão Esquerda</h5>
+                                <p>Direct competitor</p>
+                            </div>
+                            <ul>
+                                <li class="check-li">Established in 2014 and it has a physical shop.</li>
+                                <li class="check-li">Unique Vintage second-hand fashion styles.</li>
+                                <li class="check-li">Wide range of accessible prices.</li>
+                            </ul>
+                            <ul>
+                                <li class="error-li">The website online shop is not working.</li>
+                                <li class="error-li">It doesn’t have a size guide or a FAQ.</li>
+                                <li class="error-li">Social media pages are their only products advertisement.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-picture">
+                            <img src="/img/beback/retry.png" alt="">
+                        </div>
+                        <div class="card-text">
+                            <div class="card-title">
+                                <h5>Retry</h5>
+                                <p>Direct competitor</p>
+                            </div>
+                            <ul>
+                                <li class="check-li">It has the possibility to buy and sell.</li>
+                                <li class="check-li">Unique clothing quality classification.</li>
+                                <li class="check-li">Free shipping on purchases over 49€ with 48h deliveries.</li>
+                            </ul>
+                            <ul>
+                                <li class="error-li">The website doesn’t have a FAQ.</li>
+                                <li class="error-li">It doesn’t have a detailed size guide.</li>
+                                <li class="error-li">The prices are questionable, some are 20€ others are 200€.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-picture">
+                            <img src="/img/beback/springfield.png" alt="">
+                        </div>
+                        <div class="card-text">
+                            <div class="card-title">
+                                <h5>Springfield</h5>
+                                <p>Indirect competitor</p>
+                            </div>
+                            <ul>
+                                <li class="check-li">Various shops across the country and online shopping.</li>
+                                <li class="check-li">Has customer card to win discounts based on each buy.</li>
+                                <li class="check-li">Their Reconsider collection focus on sustainability.</li>
+                            </ul>
+                            <ul>
+                                <li class="error-li">Limited seasonal clothing collections.</li>
+                                <li class="error-li">Prices can be high without discounts.</li>
+                                <li class="error-li">No possibility to deliver or sell second-hand clothes.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <h4>Google Form Analysis</h4>
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <p>After leaving the survey up for a few days, it was time to translate and understand the answers I got, there were some surprises and I end up shouting a “wow.. that was unexpected!”, this part was really exciting and fun!</p>
+                        <p>I also helped me to understand why there wasn’t enough trust in the second hand market, which also offers an opportunity to gain the user trust with the market and specially with Beback.</p>
+                    </div>
+                    <div class="right-c">
+                        <p>This are the most relevant answers which made the Define phase fun, exciting and I’ve also learned a lot at the same time! The survey made it feel like a real project as well, even though I had 19 responses, I’m glad I choose to do it. </p>
+                        <p>Ps: Did you know that a T-shirt takes 2700L of water to produce? </p>
+                    </div>
+                </div>
+                <div class="flex f-wrap | chart-wrapper">
+                    <div>
+                        <div class="pie-chart">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="197" height="197" fill="none" viewBox="0 0 197 197">
+                                <path fill="#E47712" d="M98.5 0a98.503 98.503 0 0 1 86.316 51.047 98.503 98.503 0 0 1-41.598 135.217A98.502 98.502 0 0 1 9.375 140.439L98.5 98.5V0Z"/>
+                                <path fill="#D2EAE4" d="M9.375 140.439A98.498 98.498 0 0 1 98.5 0v98.5L9.375 140.439Z"/>
+                            </svg>
+                        </div>
+                        <div class="chart-text">
+                            <p class="semibold">68% are Millennials</p>
+                            <p class="semibold highlight">32% are Gen Y </p>
+                            <p>(N-19 responses using Google Forms)</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pie-chart">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="197" height="197" fill="none" viewBox="0 0 197 197">
+                                <path fill="#E47712" d="M98.5 0a98.496 98.496 0 0 1 93.557 67.69 98.51 98.51 0 0 1-7.929 79.494 98.509 98.509 0 0 1-64.256 47.469 98.489 98.489 0 0 1-40.828.406L98.5 98.5V0Z"/>
+                                <path fill="#D2EAE4" d="M79.044 195.059A98.502 98.502 0 0 1 .486 88.724 98.5 98.5 0 0 1 98.5 0v98.5l-19.456 96.559Z"/>
+                              </svg>
+                        </div>
+                        <div class="chart-text">
+                            <p class="semibold">“My damaged clothes are..”</p>
+                            <p class="semibold highlight">42% sent to the trash</p>
+                            <p class="semibold">37% try to repair </p>
+                            <p>(N-19 responses using Google Forms)</p>
+                        </div>
+                    </div>
+                
+                    <div>
+                        <div class="pie-chart">
+                            <h3>47%</h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="197" height="197" fill="none" viewBox="0 0 197 197">
+                                <path fill="#D2EAE4" d="M98.5 0a98.5 98.5 0 1 0 18.457 195.255L98.5 98.5V0Z"/>
+                                <path fill="#E47712" d="M116.957 195.255A98.497 98.497 0 0 0 196.563 89.23 98.503 98.503 0 0 0 98.5 0v98.5l18.457 96.755Z"/>
+                              </svg>
+                        </div>
+                        <div class="chart-text">
+                            <p class="semibold">“I buy second-hand clothing”</p>
+                            <p>(N-19 responses using Google Forms)</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="pie-chart">
+                            <h3>60%</h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="197" height="197" fill="none" viewBox="0 0 197 197">
+                                <path fill="#E47712" d="M98.5 0a98.501 98.501 0 0 1 49.25 183.804A98.503 98.503 0 0 1 13.197 147.75L98.5 98.5V0Z"/>
+                                <path fill="#D2EAE4" d="M13.197 147.75A98.501 98.501 0 0 1 98.5 0v98.5l-85.303 49.25Z"/>
+                              </svg>
+                        </div>
+                        <div class="chart-text">
+                            <p class="semibold">“I would buy if it was easy to find what I want”</p>
+                            <p>(N-10 responses using Google Forms)</p>
+                        </div>
+                    </div>
+                </div>
+                <h4 class="margin-40-top">Knowing the users</h4>
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <p>I’ve also had the opportunity to talk directly to some users to understand the why’s I had and I’ve found out some common pain points mainly between people who never bought second-hand. One of the most important aspect was the lack of transparency:</p>
+                        <p class="semibold">“How do I know if am I <span class="highlight
+                            ">overpaying</span>?”</p>
+                        <p class="semibold">“What if the clothing<span class="highlight
+                            "> isn’t washed correctly</span>?”</p>
+                        <p class="semibold">“<span class="highlight
+                            ">I don’t trust</span> second hand clothing”.</p>
+                        <p class="semibold">“What if I the <span class="highlight
+                            ">clothing doesn’t fit me</span>?”</p>
+                        <p>With these questions in my mind, I already had some material to work in a solution to increase the transparency and the users trust. </p>
+                    </div>
+                    <div class="right-c">
+                        <p>During the Design phase, I also had some questions related to the website menu categories and how would they want to use size guide chart. </p>
+                        <p>I really wanted to do a Workshop with the users to help me wih the categories, however time was getting short so I end up doing an A+B usability test later to help me decide. </p>
+                        <p>However, I had the opportunity to openly discuss about the size guide, main pain points were the small size differences between all clothing and inaccurate charts.</p>
+                    </div>
+                </div>
+                <h4 class="margin-40-top">Say hello to the personas!</h4>
+                    <div class="persona | flex f-responsive">
+                        <div>
+                            <img src="/img/beback/persona_ines.png" alt="A photo representing the persona">
+                        </div>
+                        <div class="f-even">
+                            <h4>Inês Ferreira</h4>
+                            <div class="bio-project-persona">
+                                <p><strong class="semibold">Age:</strong> 23</p>
+                                <p><strong class="semibold">Location:</strong> Braga </p> 
+                                <p><strong class="semibold">Status:</strong> Single</p>
+                            </div>
+                            <div class="bio-project-persona">
+                                <p><strong class="semibold">Education:</strong> H. R. Management Degree</p>
+                            </div>
+                            <div class="bio-project-persona">
+                                <p><strong class="semibold">Occupation:</strong> Student and Part-time worker</p>
+                            </div>
+                            <p><strong class="semibold">About:</strong> I’m currently studying and working in a part-time to pay the student loans.</p>
+                            <p>Despite my filled schedules, I still find enough time for my hobbies and to help my friends.</p>
+                            <p>I like fashion but can’t afford to spend a lot of money, it’s hard to find a shop with affordable prices and accurate sizes. </p>
+                        </div>
+                        <div class="f-even">
+                            <h5>Goals</h5>
+                            <ul>
+                                <li class="check-li">Established in 2014 and it has a physical shop.</li>
+                                <li class="check-li">Unique Vintage second-hand fashion styles.</li>
+                                <li class="check-li">Wide range of accessible prices.</li>
+                            </ul>
+                            <h5 class="margin-16-top">Frustrations</h5>
+                            <ul>
+                                <li class="error-li">The website online shop is not working.</li>
+                                <li class="error-li">It doesn’t have a size guide or a FAQ.</li>
+                                <li class="error-li">Social media pages are their only products advertisement.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="persona | flex f-responsive">
+                        <div>
+                            <img src="/img/beback/persona_tiago.png" alt="A photo representing the persona">
+                        </div>
+                        <div class="f-even">
+                            <h4>Tiago Araújo</h4>
+                            <div class="bio-project-persona">
+                                <p><strong class="semibold">Age:</strong> 35</p> 
+                                <p><strong class="semibold">Location:</strong> Aveiro </p> 
+                                <p><strong class="semibold">Status:</strong> Married</p>
+                            </div>
+                            <div class="bio-project-persona">
+                                <p><strong class="semibold">Education:</strong> Masters in Architecture</p>
+                            </div>
+                            <div class="bio-project-persona">
+                                <p><strong class="semibold">Occupation:</strong> Unemployed</p>
+                            </div>
+                            <p><strong class="semibold">About:</strong> I recently got unemployed because the Covid-19 situation, but I’m looking for a new job.</p>
+                            <p>I care about nature therefor I try to be responsible with my lifestyle.</p>
+                            <p>Donating and trading clothes is something I always did because I care about the sustainable market, but right now clothing with low prices are mostly welcome as well.</p>
+                        </div>
+                        <div class="f-even">
+                            <h5>Goals</h5>
+                            <ul>
+                                <li class="check-li">Established in 2014 and it has a physical shop.</li>
+                                <li class="check-li">Unique Vintage second-hand fashion styles.</li>
+                                <li class="check-li">Wide range of accessible prices.</li>
+                            </ul>
+                            <h5 class="margin-16-top">Frustrations</h5>
+                            <ul>
+                                <li class="error-li">The website online shop is not working.</li>
+                                <li class="error-li">It doesn’t have a size guide or a FAQ.</li>
+                                <li class="error-li">Social media pages are their only products advertisement.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h4 class="margin-40-top">User flow diagram</h4>
+                    <div class="grid-2c-wrapper">
+                        <div class="left-c">
+                            <p>I defined a path for the user to follow, this will help me to wireframe the essential pages and the user testing </p>
+                        </div>
+                    </div>
+                    <div class="image-article">
+                        <img src="/img/beback/diagram.png" alt="image of a user flow diagram">
+                    </div>
+            </article>
+
+            <article class="wireframe scroll-offset-projects" id="wireframe">
+                <h2 class="text-center margin-40-top">Wireframe</h2>
+                <h1 class="text-center">js gallery</h1>
+            </article>
+
+            <article class="user-testing scroll-offset-projects" id="user-testing">
+                <h2 class="text-center margin-40-top">User Testing</h2>
+                <h4 class="margin-40-top">Usability Test</h4>
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <p>After doing usability tests with 3 users, I noticed a severe heuristic that stopped the checkout progress during the choice to continue as a guest or create an account.</p>
+                    </div>
+                </div>
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <div class="image-article">
+                            <img src="/img/beback/wireframe-processo-conta.jpg" alt="Image showing the account creation">
+                        </div>
+                        <p>When clicking the “new user” button, there’s the creating account instructions on the left and a button to continue as a guest on the right.</p>
+                        <ul>
+                            <li class="error-li">The users didn’t notice the account could be created after the checkout process, they were expecting a button to create an account. This was a severe heuristic since it stopped the progress. </li>
+                        </ul>
+                    </div>
+                    <div class="right-c">
+                        <div class="image-article">
+                            <img src="/img/beback/wireframe-product-page-tags.jpg" alt="Image showing product tags">
+                        </div>
+                        <p>Product information with the tags and size selection with the same light color.</p>
+                        <ul>
+                            <li class="error-li">Some users tried to click on them and expected something to happen.</li>
+                        </ul>
+                    </div>
+                </div>
+                <h4 class="margin-40-top">Important features</h4>
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <p>Considering the usability test feedback, their pain points and how they felt with the solutions presented, I began to turn the wireframe into a high fidelity prototype.</p>
+                    </div>
+                </div>
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <div class="image-article">
+                            <img src="/img/beback/hi-fi-product-details.jpg" alt="Image showing the product details">
+                        </div>
+                        <p>Detailed information about the product, the product process and what represents the quality evaluation/seal.</p>
+                        <ul>
+                            <li class="check-li">During the final usability test, the users really liked this feature and made them feel more confident with the buy they were about to make. </li>
+                        </ul>
+                    </div>
+                    <div class="right-c">
+                        <div class="image-article">
+                            <img src="/img/beback/hi-fi-voucher-application.jpg" alt="Image showing the voucher being applied">
+                        </div>
+                        <p>One of the goals was the possibility of using voucher codes during the buy process, I’ve added that possibility before and during the checkout.</p>
+                        <ul>
+                            <li class="check-li">The users easily understood and use their voucher code, there was also a positive reaction since they could see how much they can save. </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <div class="image-article">
+                            <img src="/img/beback/hi-fi-size-chart.jpg" alt="Image showing the clothing size chart">
+                        </div>
+                        <p>Instructions how to measure and an unique size chart, the size number is selected by measuring the clothing   during the quality process phase. </p>
+                        <ul>
+                            <li class="check-li">Users were able choose the size and follow the measurements without problems. </li>
+                        </ul>
+                    </div>
+                    <div class="right-c">
+                        <div class="image-article">
+                            <img src="/img/beback/hi-fi-processo-conta.jpg" alt="Image showing the account creation">
+                        </div>
+                        <p>The user now has clear options to create the account or continue as a guest. </p>
+                        <ul>
+                            <li class="check-li">Users were able choose continue as a guest as part of the user flow and they weren’t confused as before. </li>
+                        </ul>
+                    </div>
+                </div>
+                <h4 class="margin-40-top">Final Usability test</h4>
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <p>After finishing the prototype and doing a final user test, the overall feeling was positive, they felt the shopping process was easy and the website felt fresh</p>
+                        <p>The experience was great and they would use the website if it would become a real project.</p>
+                    </div>
+                </div>
+            </article>
+
+            <section class="hi-fidelity-proto scroll-offset-projects" id="hi-fidelity-prototype">
+                <h2 class="text-center margin-40-top">Hi-Fidelity Prototype</h2>
+                <h4 class="margin-40-top">Final Result</h4>
+                <h1 class="text-center">Gallery JS</h1>
+                <h4 class="margin-40-top">Figma Prototype</h4>
+                <h1 class="text-center">Embed Figma</h1>
+            </section>
+
+            <article class="final-insights scroll-offset-projects" id="final-insights">
+                <h2 class="text-center margin-40-top">Final Insights</h2>
+                <h4 class="margin-40-top">Presentation and Feedback</h4>
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <p>The presentation went great, I’ve felt I made a solid project as well. There was positive notes:</p>
+                        <ul>
+                            <li class="check-li">The project has a good research and I applied the methodologies covered during the course.</li>
+                            <li class="check-li">Using real users during the research, testing and apply their feedback is a big plus.</li>
+                            <li class="check-li">It has a good UI organization and hierarchy.</li>
+                        </ul>
+                    </div>
+                    <div class="right c">
+                        <p>And negative/improvement notes:</p>
+                        <ul>
+                            <li class="error-li">Category page and filters menu are missing the total number of products, this will improve the user experience.</li>
+                            <li class="error-li">The password input filed is missing the option to show or hide what we write.</li>
+                            <li class="error-li">Field absence to include the NIF at checkout. There’s an option to add but there isn't an input field to type the number if the box is checked.</li>
+                        </ul>
+                    </div>
+                </div>
+                <h4>Evaluation and Final Notes</h4>
+                <div class="grid-2c-wrapper">
+                    <div class="left-c">
+                        <p class="semibold">The project was evaluated with a 16 out of 20! *happy sounds*</p>
+                        <p>This project was amazing to do! I’ve learned a lot about second hand market and I tried to make it as realistically I could.</p>
+                        <p>I’ve also made some mistakes such as time management or missing important questions in the survey and hopefully I can avoid them in the future.</p>
+                        <p>After the presentation I changed the final design based on the feedback but I couldn’t do other user testing.</p>
+                    </div>
+                    <div class="right-c">
+                        <p>I can’t finish the notes without mentioning how important the users were during the project. From Research to the High Fidelity Prototype, they helped me to define what was a good experience, change features that weren’t working and made me confident I had made good decisions.</p>
+                        <p class="semibold">A big shoutout to the users, this project wouldn’t be the same without them. </p>
+                    </div>
+                </div>
+            </article>
+            <div class="next-project text-center">
+                <h5>My next project is:</h5>
+                <a href="javascriptvoid:(0)">Beback. Mobile UI and Frontend Dev.</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
