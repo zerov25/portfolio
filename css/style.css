@@ -828,12 +828,14 @@ body {
   padding: 4px 8px;
   margin-right: 16px;
   font-size: var(--fs-19);
-  color: var(--sec-t-color);
+  color: var(--link-t-color);
+  text-decoration: underline;
 }
 
 .my-info ul li a {
   font-size: var(--fs-19);
-  color: var(--sec-t-color);
+  color: var(--link-t-color);
+  text-decoration: underline;
 }
 
 .my-info ul li:hover,
@@ -913,6 +915,7 @@ body {
 .reach-me a {
   color: var(--link-t-color);
   font-size: var(--fs-19);
+  text-decoration: underline;
 }
 
 /* end Homepage lime */
