@@ -1,3 +1,37 @@
+// Calling main_navigation.html
+fetch('/components/main_navigation.html')
+  .then(response => response.text())
+  .then(html => {
+    const nav = document.getElementById('main_nav');
+    nav.innerHTML = html;
+
+    const links = nav.querySelectorAll('a');
+
+    const homepageURL = 'https://pedropro.pt/'; // your homepage base URL
+    const currentPath = window.location.pathname.replace(/\/$/, ''); // remove trailing slash
+
+    links.forEach(link => {
+      const href = link.getAttribute('href');
+
+      // Skip if no href
+      if (!href) return;
+
+      const isAnchor = href.startsWith("#");
+
+      // If we're NOT on the homepage and the link is an anchor, prepend homepage URL
+      if (isAnchor && currentPath !== '') {
+        link.href = homepageURL + href;
+      }
+
+      // Add current page styling
+      const linkPath = new URL(link.href).pathname.replace(/\/$/, '');
+      if (linkPath === currentPath) {
+        link.setAttribute('aria-current', 'page');
+        link.classList.add('nav-current');
+      }
+    });
+  });
+
 // Tab open close Homepage
 const skillsetTab = document.getElementById("skillset-tab");
 const aboutMeTab = document.getElementById("about-me-tab");
