@@ -1,36 +1,47 @@
-// Calling main_navigation.html
+/* const nav = document.getElementById('main_nav');
+
 fetch('/components/main_navigation.html')
-  .then(response => response.text())
+  .then(r => r.text())
   .then(html => {
-    const nav = document.getElementById('main_nav');
     nav.innerHTML = html;
 
     const links = nav.querySelectorAll('a');
-
-    const homepageURL = 'https://pedropro.pt/'; // your homepage base URL
-    const currentPath = window.location.pathname.replace(/\/$/, ''); // remove trailing slash
+    const currentPath = window.location.pathname.replace(/^\/|\/$/g, ''); // remove leading/trailing slash
+    const currentSegment = currentPath.split('/')[0]; // first segment
+    // console.log(currentSegment);
 
     links.forEach(link => {
       const href = link.getAttribute('href');
-
-      // Skip if no href
       if (!href) return;
 
-      const isAnchor = href.startsWith("#");
+      const isAnchor = href.startsWith('#');
 
-      // If we're NOT on the homepage and the link is an anchor, prepend homepage URL
-      if (isAnchor && currentPath !== '') {
-        link.href = homepageURL + href;
+      // Rewrite anchors on subpages
+      if (isAnchor && window.location.pathname !== '/') {
+        link.href = 'https://pedropro.pt' + href;
       }
 
-      // Add current page styling
-      const linkPath = new URL(link.href).pathname.replace(/\/$/, '');
-      if (linkPath === currentPath) {
-        link.setAttribute('aria-current', 'page');
-        link.classList.add('nav-current');
+      // Determine link name (remove .html)
+      const linkName = href.replace(/\.html$/, '').replace(/^\.?\//, ''); 
+
+      // Apply aria-current
+      if (!isAnchor) {
+        if ((currentSegment === '' && (linkName === '' || linkName === 'index')) || // Home
+            currentSegment === linkName) { // other pages
+          link.setAttribute('aria-current', 'page');
+          link.classList.add('nav-current');
+        }
       }
     });
+
+    nav.classList.add('show');
+  })
+  .catch(err => {
+    console.error('Failed to load nav:', err);
+    nav.classList.add('show');
   });
+
+ */
 
 // Tab open close Homepage
 const skillsetTab = document.getElementById("skillset-tab");

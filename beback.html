@@ -9,25 +9,27 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" href="/img/icon.png">
     <link rel="stylesheet" href="/css/style.css" />
+    <link rel="preload" href="/css/style.css" as="style">
     <link
       href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700;1,900&display=swap"
       rel="stylesheet"
     />
-
-    <!-- reading scrollbar behaviour and sticky sub-nav -->
-    <script src="/js/scrollbar.js" type="module" defer></script>
     <!-- fontawesome icons  -->
     <script
       src="https://kit.fontawesome.com/9624968b58.js"
       crossorigin="anonymous"
     ></script>
+    
+    <!-- reading scrollbar behaviour and sticky sub-nav -->
+    <script src="/js/scrollbar.js" type="module" defer></script>
+    <!-- navigation load -->
+    <script src="./js/nav.js" type="module" defer></script>
+    <!-- timing to fix load flicks -->
+    <script src="/js/reveal.js" defer></script>
 </head>
   <body>
     <div class="main-container">
-        <nav class="main-nav | flex f-center" id="main_nav">
-          <!-- js calling main_navigation.html to here -->
-        </nav>
-
+      
       <div class="content-wrapper">
         <nav class="sub-nav">
           <ul class="flex f-center left-mobile">
@@ -38,7 +40,7 @@
             <li><a href="#hi-fidelity-prototype">Hi-Fidelity Prototype</a></li>
             <li><a href="#final-insights">Final Insights</a></li>
           </ul>
-          <div class="grow-scroll progressTracker"></div>
+          <div class="grow-scroll"></div>
         </nav>
         <article class="intro scroll-offset" id="intro">
           <img

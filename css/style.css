@@ -441,7 +441,10 @@ body {
 .grow-scroll {
   height: 4px;
   background-color: var(--link-t-color);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
 }
+
 
 /* end Sub Menu */
 
@@ -557,7 +560,7 @@ body {
   }
 
   .nav-current {
-    background: var(--bg-color);
+    /* background: var(--bg-color); */
     padding-inline: 24px;
     font-weight: var(--fw-semibold);
   }
@@ -1238,3 +1241,19 @@ body {
 
 .lb-leftArrow { left: 10px; }
 .lb-rightArrow { right: 10px; }
+
+/* shenanigans */
+
+#main_nav { opacity: 0;}
+#main_nav.show {opacity: 1; }
+
+/* Start hidden */
+html:not(.ready) body {
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Reveal page */
+html.ready body {
+  opacity: 1;
+}

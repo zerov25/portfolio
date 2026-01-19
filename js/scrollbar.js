@@ -1,5 +1,6 @@
 // Sub-nav sticky
-window.onscroll = function() {onTop()};
+window.addEventListener('load', () => {
+  window.onscroll = function() {onTop()};
 
 var navbar = document.querySelector(".sub-nav");
 var sticky = navbar.offsetTop;
@@ -11,27 +12,34 @@ function onTop() {
     navbar.classList.remove("sticky");
   }
 };
+});
 // end Sub-nav Sticky
 
 // Scrollbar tracker
-import 'https://flackr.github.io/scroll-timeline/dist/scroll-timeline.js';
+// Polyfill for browsers with no Scroll-Timeline support
+import 'https://rawcdn.githack.com/flackr/scroll-timeline/94866999efe41b3ccba846be7ed37c9313dd880e/dist/scroll-timeline.js';
 
-const scrollTracker = document.querySelector(".grow-scroll");
-
-const scrollTrackingTimeline = new ScrollTimeline({
-    source: document.scrollingElement,
-    origin: "block",
-    scrollOffsets: [CSS.percent(20), CSS.percent(100)],
+// Create ScrollTimeline
+const myScrollTimeline = new ScrollTimeline({
+  source: document.scrollingElement,
+  scrollSource: document.scrollingElement, // For legacy implementations
+  orientation: 'block',
+    scrollOffsets: [
+        new CSSUnitValue(0, 'percent'),
+        new CSSUnitValue(100, 'percent'),
+    ],
 });
 
-scrollTracker.animate(
-    {
-        width: ["0", "100%"],
-    },
-    {
-        durantion: 1,
-        timeline: scrollTrackingTimeline
-    }
+// Animate Progress Bar on Scroll
+document.querySelector(".grow-scroll").animate(
+  {
+    transform: ["scaleX(0)", "scaleX(1)"]
+  },
+  { 
+    duration: 1, 
+    fill: "forwards", 
+    timeline: myScrollTimeline 
+  }
 );
 
 // end Scrollbar tracker
@@ -134,7 +142,7 @@ let nav = document.querySelector('.sub-nav');
 if (nav) {
   let navLinks = document.querySelectorAll('nav.sub-nav ul li a');
   let activeLink = document.querySelector('[aria-current]');
-  activeLink.scrollIntoView({ behavior: "smooth", inline: "center", block: "end" });
+  activeLink.scrollIntoView({ behavior: "auto", inline: "center", block: "end" });
 
   navLinks.forEach(link => {
     link.addEventListener("click", event => {
@@ -149,66 +157,3 @@ if (nav) {
 }
 
 // end Active links when click to center
-
-// Int Swiper 
-
-const swiper = new Swiper('.swiper', {
-  // Optional parameters
-  direction: 'horizontal',
-  loop: true,
-
-  // If we need pagination
-  pagination: {
-    el: '.swiper-pagination',
-  },
-
-  // Navigation arrows
-  navigation: {
-    nextEl: '.swiper-button-next',
-    prevEl: '.swiper-button-prev',
-  },
-
-  //autoplay
-  autoplay: {
-    delay: 5000,
-  },
-
-  //zoom 
-
-  zoom: {
-    maxRatio: 2,
-  },
-
-});
-
-const swiper2 = new Swiper('.hi-fi-gallery', {
-  // Optional parameters
-  direction: 'horizontal',
-  loop: true,
-
-  // If we need pagination
-  pagination: {
-    el: '.swiper-pagination',
-  },
-
-  // Navigation arrows
-  navigation: {
-    nextEl: '.swiper-button-next',
-    prevEl: '.swiper-button-prev',
-  },
-
-  //autoplay
-  autoplay: {
-    delay: 5000,
-  },
-
-  //zoom 
-
-  zoom: {
-    maxRatio: 2,
-  },
-
-});
-
-
-//end Int swiper

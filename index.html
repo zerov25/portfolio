@@ -21,17 +21,18 @@
     />
     <link rel="icon" href="/img/icon.png">
     <link rel="stylesheet" href="/css/style.css" />
+    <link rel="preload" href="/css/style.css" as="style">
 
     <script
       src="https://kit.fontawesome.com/9624968b58.js"
       crossorigin="anonymous"
     ></script>
+    <script src="./js/nav.js"></script>
+    <!-- timing to fix load flicks -->
+    <script src="/js/reveal.js" defer></script>
   </head>
   <body>
     <div class="main-container">
-      <nav class="main-nav | flex f-center" id="main_nav">
-        <!-- js calling main_navigation.html to here -->
-      </nav>
       <div class="content-wrapper">
         <header class="about | flex f-column scroll-offset" id="about">
           <div class="my-info | flex f-responsive f-center">
@@ -206,7 +207,7 @@
             <div class="card">
               <a href="/photography.html">
                 <div class="card-picture">
-                  <img src="/img/photography/bw porto.jpg" alt="" />
+                  <img src="/img/photography/bw porto.webp" alt="" />
                 </div>
                 <div class="card-text">
                   <h3 class="text-center">Photography</h3>
