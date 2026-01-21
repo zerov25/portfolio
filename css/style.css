@@ -443,6 +443,7 @@ body {
   background-color: var(--link-t-color);
   transform-origin: 0 50%;
   transform: scaleX(0);
+  width: unset;
 }
 
 
@@ -607,7 +608,6 @@ body {
     margin: 0;
     gap: 0;
     padding-bottom: 1.5rem;
-    overflow: hidden;
   }
 
   .sub-nav ul li {
@@ -620,6 +620,7 @@ body {
   .grow-scroll {
     position: absolute;
     bottom: 0;
+    width: 100vw;
   }
 
   .grid-2c-wrapper {
