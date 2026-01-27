@@ -60,7 +60,7 @@ if (skillsetTab && aboutMeTab && skillSetMenu && aboutMeMenu && closeSkillset &&
 
 // end Tab close open Homepage
 
-const categories = document.querySelectorAll('.category');
+/* const categories = document.querySelectorAll('.category');
 const subItems = document.querySelectorAll('.sub-items');
 
 if (!window.location.pathname.endsWith('index.html')) {
@@ -80,7 +80,7 @@ if (!window.location.pathname.endsWith('index.html')) {
       category.classList.toggle('nav-current');
     });
   });
-}
+} */
 
 // Carousel
 const lightbox = document.getElementById('lightbox');

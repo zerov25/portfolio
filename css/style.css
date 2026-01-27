@@ -536,52 +536,202 @@ body {
 
   .main-nav {
     position: fixed;
-    bottom: 0;
+    top: 16px;
     left: 0;
     margin: 0;
     padding: 0;
+    width: 50%;
     z-index: 5;
-    overflow: hidden;
     border-radius: 0;
     scroll-behavior: smooth;
-    border-top: var(--link-t-color) 2px solid;
+    /* border-bottom: var(--link-t-color) 2px solid; */
     justify-content: left;
+    display: none;
+    border-bottom-right-radius: 8px;
+    border-top-right-radius: 8px;
+    /* box-shadow: #1e2524 8px 8px 5px; */
+    filter: drop-shadow(0px 4px 3px rgba(30, 37, 36, 0.3));
+    animation: hambMenu-close 200ms forwards;
+  }
+  .main-nav.hidden {
+  display: block;
+  animation: hambMenu-open 200ms forwards;
+  }
+    @keyframes hambMenu-open {
+    0% {
+      left: -300px;}
+    50% {
+      left: -50px;}
+    100% {
+      left: 0;}
+  }
+    @keyframes hambMenu-close {
+    0% {
+      left: 0;}
+    50% {
+      left: -50px;
+    }
+    100% {
+      left: -300px;}
   }
 
+  .noScroll {
+    top: 0;
+    left: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: rgba(0, 36, 36, 0.9);
+    /* background: rgb(140, 190, 178, 0.9); */
+    width: 100%;
+    position: fixed;
+    z-index: 1;
+    transition: all ease-in-out 800ms;
+  }
+
+  /* start Hamburger button */
+
+  .hamBTN,
+  .hamBTN span {
+    display: inline-block;
+    box-sizing: border-box;
+  }
+  .hamBTN {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    appearance: none;
+    cursor: pointer;
+    margin: -16px 0 16px 0;
+    border-radius: 4px;
+    z-index: 10;
+  }
+  .hamBTN:focus:not(:focus-visible) {
+    outline: none;
+  }
+  .hamBTN span {
+    position: absolute;
+    width: 32px;
+    height: 4px;
+    background: var(--line-1);
+    border-radius: 2px;
+  }
+  .hamBTN span:nth-of-type(1) {
+    top: 4px;
+    left: 0px;
+    transform-origin: 0 0;
+    animation: menu03-bar01-close .1s forwards;
+  }
+  .hamBTN span:nth-of-type(2) {
+    top: 14px;
+    left: 0px;
+    transition: .1s;
+  }
+  .hamBTN span:nth-of-type(3) {
+    right: 0px;
+    bottom: 4px;
+    transform-origin: 100% 0;
+    animation: menu03-bar03-close .1s forwards;
+  }
+  .hamBTN.active span:nth-of-type(1) {
+    animation: menu03-bar01-open .2s forwards;
+  }
+  .hamBTN.active span:nth-of-type(2) {
+    transform: rotate(-45deg);
+    transition-delay: .1s;
+  }
+  .hamBTN.active span:nth-of-type(3) {
+    animation: menu03-bar03-open .2s forwards;
+  }
+  @keyframes menu03-bar01-open {
+    0% {
+      width: 32px;
+      transform: rotate(0deg) translate(0);
+    }
+    50% {
+      width: 51%;
+      transform: rotate(0deg) translate(0);
+    }
+    100% {
+      width: 51%;
+      transform: rotate(45deg) translate(4px, -5px);
+    }
+  }
+  @keyframes menu03-bar01-close {
+    0% {
+      width: 51%;
+      transform: rotate(45deg) translate(4px, -5px);
+    }
+    100% {
+      width: 32px;
+      transform: rotate(0deg) translate(0);
+    }
+  }
+  @keyframes menu03-bar03-open {
+    0% {
+      width: 32px;
+      transform: rotate(0deg) translate(0);
+    }
+    50% {
+      width: 51%;
+      transform: rotate(0deg) translate(0);
+    }
+    100% {
+      width: 51%;
+      transform: rotate(45deg) translate(-1px, 3px);
+    }
+  }
+  @keyframes menu03-bar03-close {
+    0% {
+      width: 51%;
+      transform: rotate(45deg) translate(-1px, 3px);
+    }
+    100% {
+      width: 32px;
+      transform: rotate(0deg) translate(0);
+    }
+  }
+
+  /* end Hamburger button */
+
   .main-nav ul {
-    display: flex;
+/*     display: flex;
     flex-wrap: nowrap;
-    overflow-x: scroll;
+    overflow-x: scroll; */
+    padding-top: 72px;
+    padding-right: 24px;
+    padding-bottom: 24px;
   }
 
   .main-nav li {
     margin: 0 !important;
-    padding: 16px;
+    padding: 4px;
     white-space: nowrap;
   }
 
   .nav-current {
     /* background: var(--bg-color); */
-    padding-inline: 24px;
-    font-weight: var(--fw-semibold);
+    /* padding-inline: 24px; */
+    /* font-weight: var(--fw-semibold); */
   }
 
   .sub-items {
-    display: none;
-    transform: translatex(-100vw);
+    /* display: none; */
+    /* transform: translatex(-100vw); */
   }
 
   .sub-items a {
-    color: var(--prim-t-color);
+    color: var(--sec-t-color);
   }
 
   .sub-items.tap {
-    display: inherit;
-    transform: translateX(0);
+/*     display: inherit;
+    transform: translateX(0); */
   }
 
   .category {
-    cursor: pointer;
+    /* cursor: pointer; */
   }
 
   .nav-current [aria-current]:not([aria-current="false"]) {
