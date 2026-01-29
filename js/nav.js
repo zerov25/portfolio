@@ -77,20 +77,21 @@ const fetchNav = () => {
       document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
 
-      // show nav
-      nav.classList.add(hiddenClass);
+      // show nav (if it exists)
+      if (nav) nav.classList.add(hiddenClass);
 
       // create overlay
       if (!document.querySelector(`.${overlayClass}`)) {
         const overlay = document.createElement('div');
         overlay.classList.add(overlayClass);
 
-        // clicking overlay closes menu
         overlay.addEventListener('click', () => {
           closeMenu(trigger);
         });
 
-        subnav.after(overlay);
+        // choose insertion point
+        const anchor = subnav || trigger;
+        anchor.after(overlay);
       }
     }
 
@@ -102,8 +103,8 @@ const fetchNav = () => {
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
 
-      // hide nav
-      nav.classList.remove(hiddenClass);
+      // hide nav (if it exists)
+      if (nav) nav.classList.remove(hiddenClass);
 
       // remove overlay
       const overlay = document.querySelector(`.${overlayClass}`);
@@ -116,7 +117,6 @@ const fetchNav = () => {
         isOpen ? closeMenu(trigger) : openMenu(trigger);
       });
     });
-
-    };
+  }
 
 document.addEventListener('DOMContentLoaded', fetchNav);
