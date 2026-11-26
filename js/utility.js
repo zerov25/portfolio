@@ -60,7 +60,7 @@ if (skillsetTab && aboutMeTab && skillSetMenu && aboutMeMenu && closeSkillset &&
 
 // end Tab close open Homepage
 
-const categories = document.querySelectorAll('.category');
+/* const categories = document.querySelectorAll('.category');
 const subItems = document.querySelectorAll('.sub-items');
 
 if (!window.location.pathname.endsWith('index.html')) {
@@ -80,4 +80,168 @@ if (!window.location.pathname.endsWith('index.html')) {
       category.classList.toggle('nav-current');
     });
   });
+} */
+
+// Carousel
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox.querySelector('.lightbox-img');
+const closeBtn = lightbox.querySelector('.close');
+const lbPrev = lightbox.querySelector('.lb-leftArrow');
+const lbNext = lightbox.querySelector('.lb-rightArrow');
+
+let activeGallery = null;
+let activeSlides = [];
+let activeIndex = 0;
+
+function addSwipe(element, { onLeft, onRight }) {
+  let startX = null;
+
+  element.addEventListener('touchstart', e => {
+    startX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  element.addEventListener('touchend', e => {
+    if (startX === null) return;
+
+    const endX = e.changedTouches[0].screenX;
+    const diff = startX - endX;
+
+    if (diff > 50 && onLeft) onLeft();       // swipe left
+    if (diff < -50 && onRight) onRight();    // swipe right
+
+    startX = null;
+  });
 }
+
+function initGallery(gallery) {
+  const slides = gallery.querySelectorAll('.slideImage');
+  const leftArrow = gallery.querySelector('.leftArrow');
+  const rightArrow = gallery.querySelector('.rightArrow');
+  const pagination = gallery.querySelector('.pagination');
+
+  let slideIndex = 0;
+
+  // ---- Pagination build ----
+  const dots = [];
+
+  slides.forEach((_, i) => {
+    const dot = document.createElement('span');
+    dot.addEventListener('click', () => {
+      slideIndex = i;
+      showSlide(slideIndex);
+    });
+    pagination.appendChild(dot);
+    dots.push(dot);
+  });
+
+  function updatePagination() {
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === slideIndex);
+    });
+  }
+
+  function showSlide(n) {
+    slides.forEach(s => s.style.display = 'none');
+    slides[n].style.display = 'flex';
+    updatePagination();
+  }
+
+  showSlide(slideIndex);
+
+  function prev() {
+    slideIndex = (slideIndex - 1 + slides.length) % slides.length;
+    showSlide(slideIndex);
+  }
+
+  function next() {
+    slideIndex = (slideIndex + 1) % slides.length;
+    showSlide(slideIndex);
+  }
+
+  leftArrow.addEventListener('click', prev);
+  rightArrow.addEventListener('click', next);
+
+  // Swipe support
+  addSwipe(gallery, { onLeft: next, onRight: prev });
+
+  // ---- Open lightbox ----
+  slides.forEach((slide, i) => {
+    slide.querySelector('img').addEventListener('click', () => {
+      activeGallery = gallery;
+      activeSlides = slides;
+      activeIndex = i;
+
+      lightbox.style.display = 'flex';
+      updateLightbox();
+    });
+  });
+
+  function syncFromLightbox() {
+    slideIndex = activeIndex;
+    showSlide(slideIndex);
+  }
+
+  return { syncFromLightbox };
+}
+
+
+const galleryInstances = [];
+
+document.querySelectorAll('.gallerySlide').forEach(gallery => {
+  galleryInstances.push(initGallery(gallery));
+});
+
+function updateLightbox() {
+  lightboxImg.src = activeSlides[activeIndex].querySelector('img').src;
+}
+
+lbPrev.addEventListener('click', e => {
+  e.stopPropagation();
+  activeIndex = (activeIndex - 1 + activeSlides.length) % activeSlides.length;
+  updateLightbox();
+});
+
+lbNext.addEventListener('click', e => {
+  e.stopPropagation();
+  activeIndex = (activeIndex + 1) % activeSlides.length;
+  updateLightbox();
+});
+
+function closeLightbox() {
+  lightbox.style.display = 'none';
+
+  galleryInstances.forEach(g => {
+    if (g.syncFromLightbox) g.syncFromLightbox();
+  });
+}
+
+closeBtn.addEventListener('click', closeLightbox);
+
+lightbox.addEventListener('click', e => {
+  if (e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', e => {
+  if (lightbox.style.display === 'flex') {
+    if (e.key === 'ArrowRight') {
+      activeIndex = (activeIndex + 1) % activeSlides.length;
+      updateLightbox();
+    } else if (e.key === 'ArrowLeft') {
+      activeIndex = (activeIndex - 1 + activeSlides.length) % activeSlides.length;
+      updateLightbox();
+    } else if (e.key === 'Escape') {
+      closeLightbox();
+    }
+  }
+});
+
+addSwipe(lightbox, {
+  onLeft: () => {
+    activeIndex = (activeIndex + 1) % activeSlides.length;
+    updateLightbox();
+  },
+  onRight: () => {
+    activeIndex = (activeIndex - 1 + activeSlides.length) % activeSlides.length;
+    updateLightbox();
+  }
+});

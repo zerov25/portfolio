@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="keywords"
-      content="Junior UX/UI Designer, UX/UI Designer, User Experience (UX) Design, User Interface (UI) Design, Designer, Visual Design, Interaction Design, Wireframe, Prototype, User-Centered Design, Design Thinking, Information Architecture, Usability Testing, Web Design, Adobe Creative Suite, Figma, Front-End Development, Portfolio, Problem-Solving, Team Player, Pedropro, Pedro Mota"
+      content="UX/UI Designer, UX/UI Designer, User Experience (UX) Design, User Interface (UI) Design, Designer, Visual Design, Wireframe, Prototype, User-Centered Design, Design Thinking, Information Architecture, Usability Testing, Web Design, Adobe Creative Suite, Figma, Front-End Development, Portfolio, Problem-Solving, Teamwork, Pedropro, Pedro Mota, Portugal"
     />
     <meta
       name="description"
@@ -21,45 +21,29 @@
     />
     <link rel="icon" href="/img/icon.png">
     <link rel="stylesheet" href="/css/style.css" />
+    <link rel="preload" href="/css/style.css" as="style">
 
     <script
       src="https://kit.fontawesome.com/9624968b58.js"
       crossorigin="anonymous"
     ></script>
+    <script src="./js/nav.js"></script>
+    <!-- timing to fix load flicks -->
+    <script src="/js/reveal.js" defer></script>
   </head>
   <body>
     <div class="main-container">
-      <nav class="main-nav | flex f-center">
-        <ul>
-          <li class="nav-current">
-            <a href="#about" aria-current="page">Home</a>
-          </li>
-          <li class="category">
-            <a href="#projects">Projects</a>
-          </li>
-          <li class="sub-items"><a href="/beback.html">Beback. part 1</a></li>
-          <!-- <li class="sub-items"><a href="">Beback. part 2</a></li> -->
-          <li class="category">
-            <a href="#multiverse">Multiverse</a>
-          </li>
-          <li class="sub-items">
-            <a href="/illustration.html">Illustration</a>
-          </li>
-          <li class="sub-items"><a href="/photography.html">Photography</a></li>
-          <li><a href="#reach-me">Reach me!</a></li>
-        </ul>
-      </nav>
       <div class="content-wrapper">
         <header class="about | flex f-column scroll-offset" id="about">
           <div class="my-info | flex f-responsive f-center">
-            <img src="/img/profile.jpg" alt="A photo of myself" />
+            <img src="/img/profile.webp" alt="A photo of myself" />
             <div class="small-screens-text-center">
               <h2>Pedro Mota</h2>
-              <h1>UX UI Junior Designer</h1>
+              <h1>UX/UI Designer</h1>
               <p>
-                Hello! I’m Pedro, I like adventures, to discover and learn every
-                day with the dedication to jump obstacles and also the
-                creativity to know how to get around them.
+                Hello! I’m Pedro, a UX/UI Designer passionate about solving problems
+                with creativity and dedication. I love exploring new ideas, researching
+                user needs, and designing intuitive digital experiences.
               </p>
               <ul>
                 <li
@@ -69,7 +53,7 @@
                 >
                   My skillset
                 </li>
-                <li class="tab-animation" id="about-me-tab">More about me</li>
+                <!-- <li class="tab-animation" id="about-me-tab">More about me</li> -->
                 <li class="tab-animation">
                   <a href="/PedroMotaCV.pdf" target="_blank" download
                     >Download my CV</a
@@ -191,16 +175,16 @@
                 </div>
               </a>
             </div>
-            <div class="card homepage soon">
-              <a href="/beback-frontenddev.html">
+            <div class="card homepage">
+              <a href="./nipocar-journey.html">
                 <img
-                  src="/img/beback_mobile/beback-mobile-card.jpg"
-                  alt="mobile mockup image with the website open"
+                  src="/img/NIPOCAR/intro_nipocar.webp"
+                  alt="laptop mockup image with the NIPOCAR website open"
                 />
                 <div class="card-text">
-                  <h4>Beback. Mobile and Frontend Dev.</h4>
-                  <h5 class="margin-remover sec-color">2022</h5>
-                  <p>UX/UI Design course project</p>
+                  <h4>My journey at NIPOCAR</h4>
+                  <h5 class="margin-remover sec-color">2023-2025</h5>
+                  <p>Explore the main projects I participated and managed</p>
                 </div>
               </a>
             </div>
@@ -223,7 +207,7 @@
             <div class="card">
               <a href="/photography.html">
                 <div class="card-picture">
-                  <img src="/img/photography/bw porto.jpg" alt="" />
+                  <img src="/img/photography/bw porto.webp" alt="" />
                 </div>
                 <div class="card-text">
                   <h3 class="text-center">Photography</h3>
@@ -237,7 +221,7 @@
           <p class="text-center">
             Feel free to send me an
             <a href="mailto:pedropro@outlook.pt">Email</a> or you can visit my
-            <a href="http://https://www.linkedin.com/in/pedropro/">Linkedin</a>
+            <a href="https://www.linkedin.com/in/pedropro/">Linkedin</a>
             page to message me :)
           </p>
         </section>
